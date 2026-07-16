@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import css from './NotePreview.module.css';
 import { useQuery } from '@tanstack/react-query';
 import { fetchNoteById } from '@/lib/api';
-// import { useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 
 export default function NotePreviewClient() {
   const { id } = useParams<{ id: string }>();
@@ -20,7 +20,7 @@ export default function NotePreviewClient() {
   } = useQuery({
     queryKey: ['note', id],
     queryFn: () => fetchNoteById(id),
-    // refetchOnMount: false,
+    refetchOnMount: false,
   });
 
   if (isLoading) return <p>Loading, please wait...</p>;
